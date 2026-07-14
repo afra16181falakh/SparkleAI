@@ -18,11 +18,11 @@ This starts Postgres, MinIO (+ a one-shot bucket-init job), and the API. The bac
 Check it's up:
 
 ```powershell
-curl http://localhost:8000/health
-curl http://localhost:8000/health/ready
+curl http://localhost:8001/health
+curl http://localhost:8001/health/ready
 ```
 
-Interactive API docs: http://localhost:8000/api/v1/docs
+Interactive API docs: http://localhost:8001/api/v1/docs
 
 Seed a demo tenant + admin user:
 
@@ -44,7 +44,7 @@ pip install -r requirements.txt        # runtime deps
 pip install -r requirements-dev.txt     # + pytest/httpx/moto/ruff (re-installs requirements.txt too)
 Copy-Item .env.example .env
 alembic upgrade head
-uvicorn app.main:app --reload --port 8000
+uvicorn app.main:app --reload --port 8001
 ```
 
 Sanity-check the install before relying on it — import the app directly and confirm it doesn't blow up on a version mismatch:
