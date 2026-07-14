@@ -1,0 +1,17 @@
+# docker/entrypoint.sh runs inside a Linux container and is copied straight
+# from the working tree by `docker build` (not checked out via a Linux
+# clone). If Windows git conversion (core.autocrlf) rewrites it to CRLF on
+# checkout, the shebang breaks the container at startup. Force LF regardless
+# of platform/autocrlf settings.
+*.sh text eol=lf
+docker/entrypoint.sh text eol=lf
+
+# Keep Python/text sources LF-normalized in the repo; autocrlf can still
+# render them as CRLF in a Windows working tree without affecting the
+# committed blob or anything that reads straight off disk (Docker included).
+*.py text eol=lf
+*.ini text eol=lf
+*.cfg text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf

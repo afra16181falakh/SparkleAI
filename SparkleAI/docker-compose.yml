@@ -1,0 +1,88 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-sparkleai}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-sparkleai}
+      POSTGRES_DB: ${POSTGRES_DB:-sparkleai}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-sparkleai} -d ${POSTGRES_DB:-sparkleai}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  minio:
+    image: minio/minio:latest
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${S3_ACCESS_KEY_ID:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${S3_SECRET_ACCESS_KEY:-minioadmin}
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio_data:/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  minio-init:
+    image: minio/mc:latest
+    depends_on:
+      minio:
+        condition: service_healthy
+    entrypoint: >
+      /bin/sh -c "
+      mc alias set local http://minio:9000 ${S3_ACCESS_KEY_ID:-minioadmin} ${S3_SECRET_ACCESS_KEY:-minioadmin} &&
+      mc mb --ignore-existing local/${S3_BUCKET_NAME:-sparkleai-assets} &&
+      mc anonymous set download local/${S3_BUCKET_NAME:-sparkleai-assets}
+      "
+    restart: "no"
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      # Overrides that must point at in-network service names rather than
+      # whatever .env has for host-based (non-docker) local dev.
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-sparkleai}:${POSTGRES_PASSWORD:-sparkleai}@postgres:5432/${POSTGRES_DB:-sparkleai}
+      S3_ENDPOINT_URL: http://minio:9000
+      S3_PUBLIC_BASE_URL: http://localhost:9000/${S3_BUCKET_NAME:-sparkleai-assets}
+    ports:
+      - "8000:8000"
+    volumes:
+      # Bind-mount source for fast local iteration — edits are reflected via
+      # --reload without rebuilding the image. Remove this + the --reload
+      # command override for a production deployment.
+      - ./app:/app/app:delegated
+      - ./alembic:/app/alembic:delegated
+      - ./scripts:/app/scripts:delegated
+      # Test suite isn't in the built image (kept out of the prod image on
+      # purpose) — mounted here so `docker compose run --rm backend pytest`
+      # works without a rebuild.
+      - ./tests:/app/tests:delegated
+      - ./pytest.ini:/app/pytest.ini:delegated
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
+  minio_data:
