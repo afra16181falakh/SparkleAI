@@ -16,7 +16,7 @@ export default function UnauthorizedPage() {
         <h1 className="text-xl font-semibold">You don&apos;t have access to this</h1>
         <p className="text-muted-foreground">Your role doesn&apos;t include the permission this page requires.</p>
       </div>
-      <Button render={<Link href="/dashboard">Back to dashboard</Link>} />
+      <Button render={<Link href="/admin/dashboard">Back to dashboard</Link>} />
     </div>
   );
 }

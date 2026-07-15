@@ -49,7 +49,7 @@ function LoginPageInner() {
     try {
       await login(values);
       toast.success("Logged in");
-      router.push(searchParams.get("from") || "/dashboard");
+      router.push(searchParams.get("from") || "/admin/dashboard");
     } catch (error) {
       if (isAppError(error)) {
         setServerError(error.message);

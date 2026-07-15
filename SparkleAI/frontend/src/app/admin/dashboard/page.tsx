@@ -51,9 +51,9 @@ export default function DashboardOverviewPage() {
       )}
 
       <div className="flex gap-3">
-        <Button render={<Link href="/products">Manage products</Link>} />
+        <Button render={<Link href="/admin/products">Manage products</Link>} />
         {canReadReports && (
-          <Button variant="outline" render={<Link href="/analytics">View analytics</Link>} />
+          <Button variant="outline" render={<Link href="/admin/analytics">View analytics</Link>} />
         )}
       </div>
     </div>

@@ -1,6 +1,11 @@
 # SparkleAI Frontend
 
-Admin/storefront console for the SparkleAI virtual try-on platform. Next.js 16 (App Router) + TypeScript + Tailwind v4, talking to the FastAPI backend in `../backend`.
+Two things live in this one Next.js app, sharing the same API layer and design system infrastructure but visually and architecturally separate:
+
+- **The public storefront** (`/`, `/collections`, `/collections/[category]`, `/products/[id]`, `/wishlist`) — a premium jewelry shopping experience with AI virtual try-on, no login required.
+- **The admin console** (`/admin/*`) — the authenticated product/asset/analytics management dashboard.
+
+Next.js 16 (App Router) + TypeScript + Tailwind v4, talking to the FastAPI backend in `../backend`.
 
 ## Stack
 
@@ -27,6 +32,7 @@ Requires the backend running (see `../backend/README.md` — `docker compose up 
 | Variable | Purpose |
 |---|---|
 | `NEXT_PUBLIC_API_BASE_URL` | Base URL of the FastAPI backend, no trailing slash (default `http://localhost:8001`). |
+| `NEXT_PUBLIC_STOREFRONT_TENANT_SLUG` | Which tenant's catalog the public storefront shows (default `demo`, matching the seeded demo tenant). No subdomain-based tenant routing exists yet for local dev — see `INTEGRATION_NOTES.md`. |
 
 ## Regenerating API types
 
@@ -59,26 +65,45 @@ This shadcn/ui version scaffolds components on top of **Base UI** (`@base-ui/rea
 ```
 src/
   app/                    App Router pages
-    login/                Public login page
-    (dashboard)/          Route group: sidebar shell + auth guard
+    (storefront)/         Route group (no URL segment) — public, no auth
+      page.tsx            Homepage: hero, categories, new arrivals, try-on
+                           feature block, gifting edits, trust strip
+      collections/        All-collections + /collections/[category] listing
+      products/[id]/      Product detail page (gallery, CTA, related items)
+      wishlist/           Local-only saved items (see Storefront section)
+      layout.tsx          Announcement bar + header + footer + cart/wishlist/
+                           try-on providers + .storefront theme wrapper
+    admin/                Authenticated console — protected by proxy.ts
+      layout.tsx          Sidebar shell + client-side auth guard
       dashboard/          Overview landing page
       products/           List, detail (+ inline edit + assets section)
       analytics/          KPIs, funnel, timeseries
       tryon/              Try-on session start/end instrumentation
+    login/                Admin login (public)
     unauthorized/          Full-page 403 (linked explicitly, not auto-redirected to — see below)
     not-found.tsx          App Router's built-in 404 convention
     providers.tsx           QueryClientProvider + AuthProvider + Toaster
-  proxy.ts                 Next.js 16's renamed `middleware.ts` — optimistic auth redirect only
+  proxy.ts                 Next.js 16's renamed `middleware.ts` — gates /admin/* only,
+                           everything else (the storefront) is public by default
   components/
     ui/                    shadcn/ui primitives (Base UI-backed)
-    layout/                Sidebar, Topbar
-    products/, assets/, analytics/    Feature components
+    layout/                Admin sidebar, topbar
+    storefront/             Header, announcement bar, footer, hero, category grid,
+                            product card/rail, PDP gallery/CTA, try-on modal, etc.
+    products/, assets/, analytics/    Admin feature components
     common/                 EmptyState, ErrorState (used everywhere)
-  hooks/                   One file per resource — all server state lives in TanStack Query hooks here
+  hooks/                   use-products.ts etc. (admin) + use-storefront.ts (public
+                           catalog/try-on/analytics) — all server state lives in
+                           TanStack Query hooks here
   lib/
-    api/                    client.ts (typed fetch + auth/refresh middleware), errors.ts (error-shape
-                            normalizer), unwrap.ts, schema.d.ts (generated)
+    api/                    client.ts (admin: typed fetch + auth/refresh middleware),
+                            storefront-client.ts (public: typed fetch + tenant header,
+                            no auth), errors.ts (error-shape normalizer), unwrap.ts,
+                            schema.d.ts (generated)
     auth/                   auth-context.tsx (AuthProvider/useAuth), cookies.ts, permissions.ts
+    storefront/             config.ts (tenant slug, categories), cart-context.tsx,
+                            wishlist-context.tsx, tryon-context.tsx — all client-only,
+                            each says so at the top of the file
 ```
 
 ## Auth flow
@@ -102,9 +127,20 @@ src/
 - `409` (e.g. duplicate SKU) → specific inline message
 - `422` → field-level errors surfaced next to the relevant form field where possible
 
+## Storefront
+
+Premium jewelry shopping experience (original design — not a copy of any real retailer's code/assets/branding) with integrated AI virtual try-on. Warm ivory/champagne/gold palette scoped to a `.storefront` CSS class (see `globals.css`) so the admin console keeps its separate neutral theme — both reuse the same shadcn/ui components, just re-themed via CSS custom properties.
+
+**What's real vs. what's a clearly-labeled placeholder** (see `INTEGRATION_NOTES.md` for the full reasoning on each):
+- Real: product catalog, categories, pricing, try-on session start/end, analytics events feeding the admin funnel report.
+- Local-only, not backend-integrated: cart, wishlist (both `localStorage`, no persistence beyond this browser).
+- Static content, not fetched data: trust/craftsmanship copy, gifting/occasion banners, "find a store" section.
+- Honest placeholder: the try-on modal's "live" stage — real session lifecycle, no actual camera/AR rendering (doesn't exist in this stack yet).
+
 ## Known gaps / things a teammate should know before extending this
 
 See `INTEGRATION_NOTES.md` for the full list. Short version:
 - No server-side filter for "assets by product_id" on the admin `GET /assets` endpoint — the product detail page fetches up to 100 assets and filters client-side. Fine at MVP scale; ask backend for a `product_id` query param if this becomes a real list.
-- The try-on sessions page is an internal instrumentation/testing surface (Phase 5 of the brief), not a real camera try-on widget — there isn't one yet.
-- No headless browser was available in the environment this was built in, so the login → dashboard → products → upload → analytics flow was verified via typecheck + production build + SSR output inspection + confirming the API contract 1:1 against the backend's live OpenAPI schema, but **not** via an actual interactive click-through. Do that first before treating this as fully proven.
+- Neither the admin instrumentation page nor the storefront's try-on modal does real camera/AR rendering — see Storefront section above.
+- The storefront shows one pinned tenant (`NEXT_PUBLIC_STOREFRONT_TENANT_SLUG`) — no subdomain-based multi-tenant routing in local dev.
+- No headless browser was available in the environment this was built in, so both surfaces were verified via typecheck + production build + SSR output inspection + confirming the API contract 1:1 against the backend's live OpenAPI schema, but **not** via an actual interactive click-through. Do that first before treating either as fully proven.

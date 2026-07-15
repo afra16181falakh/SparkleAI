@@ -10,7 +10,7 @@ export default function NotFound() {
         <h1 className="text-xl font-semibold">Page not found</h1>
         <p className="text-muted-foreground">The page you&apos;re looking for doesn&apos;t exist.</p>
       </div>
-      <Button render={<Link href="/dashboard">Back to dashboard</Link>} />
+      <Button render={<Link href="/admin/dashboard">Back to dashboard</Link>} />
     </div>
   );
 }

@@ -8,19 +8,22 @@ import type { NextRequest } from "next/server";
  * protected pages before they render; the real check (is the token valid,
  * what can this user actually do) happens client-side in AuthProvider via
  * GET /auth/me, since that's where the source of truth (the backend) lives.
+ *
+ * Everything is public by default (the customer-facing storefront lives at
+ * the root) — only /admin/* is gated. /admin/login below is the one
+ * exception carved back out of that gate.
  */
 const ACCESS_TOKEN_COOKIE = "sparkleai_access_token";
-const PUBLIC_PATHS = ["/login"];
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  if (PUBLIC_PATHS.some((p) => pathname.startsWith(p)) || pathname.startsWith("/_next")) {
+  if (!pathname.startsWith("/admin") || pathname === "/login") {
     return NextResponse.next();
   }
 
   const hasToken = request.cookies.has(ACCESS_TOKEN_COOKIE);
-  if (!hasToken && pathname !== "/") {
+  if (!hasToken) {
     const loginUrl = new URL("/login", request.url);
     loginUrl.searchParams.set("from", pathname);
     return NextResponse.redirect(loginUrl);

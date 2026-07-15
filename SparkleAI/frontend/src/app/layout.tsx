@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
 import { Providers } from "./providers";
 
@@ -13,9 +13,17 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+// Storefront display serif — used only within .font-display scoped markup
+// (see globals.css) so the admin console keeps its plain Geist look.
+const displaySerif = Cormorant_Garamond({
+  variable: "--font-display-serif",
+  weight: ["500", "600", "700"],
+  subsets: ["latin"],
+});
+
 export const metadata: Metadata = {
-  title: "SparkleAI Admin",
-  description: "SparkleAI virtual try-on platform — admin & storefront console",
+  title: "SparkleAI",
+  description: "SparkleAI virtual try-on platform — jewelry storefront & admin console",
 };
 
 export default function RootLayout({
@@ -26,7 +34,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${displaySerif.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <Providers>{children}</Providers>

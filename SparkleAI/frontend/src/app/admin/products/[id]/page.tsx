@@ -40,7 +40,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
 
   return (
     <div className="flex flex-col gap-6">
-      <Button variant="ghost" size="sm" className="w-fit" onClick={() => router.push("/products")}>
+      <Button variant="ghost" size="sm" className="w-fit" onClick={() => router.push("/admin/products")}>
         <ArrowLeft className="size-4" />
         Back to products
       </Button>

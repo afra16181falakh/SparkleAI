@@ -8,10 +8,10 @@ import { Permission } from "@/lib/auth/permissions";
 import { LayoutDashboard, Package, BarChart3, Sparkles } from "lucide-react";
 
 const navItems = [
-  { href: "/dashboard", label: "Overview", icon: LayoutDashboard, permission: null },
-  { href: "/products", label: "Products", icon: Package, permission: Permission.PRODUCT_READ },
-  { href: "/analytics", label: "Analytics", icon: BarChart3, permission: Permission.ADMIN_REPORT_READ },
-  { href: "/tryon", label: "Try-on sessions", icon: Sparkles, permission: Permission.TRYON_READ },
+  { href: "/admin/dashboard", label: "Overview", icon: LayoutDashboard, permission: null },
+  { href: "/admin/products", label: "Products", icon: Package, permission: Permission.PRODUCT_READ },
+  { href: "/admin/analytics", label: "Analytics", icon: BarChart3, permission: Permission.ADMIN_REPORT_READ },
+  { href: "/admin/tryon", label: "Try-on sessions", icon: Sparkles, permission: Permission.TRYON_READ },
 ] as const;
 
 export function Sidebar() {

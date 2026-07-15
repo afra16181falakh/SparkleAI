@@ -46,6 +46,18 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* Storefront brand palette — used directly (bg-ivory, text-brown-deep,
+     etc.) and to feed the .storefront-scoped semantic-token overrides
+     below. Kept as separate named colors rather than overwriting the
+     shadcn defaults globally, so the admin console is unaffected. */
+  --color-ivory: oklch(0.98 0.012 85);
+  --color-champagne: oklch(0.93 0.035 80);
+  --color-gold: oklch(0.78 0.11 80);
+  --color-gold-deep: oklch(0.62 0.11 70);
+  --color-brown-deep: oklch(0.32 0.045 50);
+  --color-rose-muted: oklch(0.78 0.05 20);
+  --font-display: var(--font-display-serif);
 }
 
 :root {
@@ -117,6 +129,34 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
+/* Scoped luxury theme for the customer-facing storefront only — applied via
+   a `.storefront` wrapper class on the storefront route group's layout.
+   Redefining the same semantic tokens shadcn/ui already uses (--background,
+   --primary, etc.) means every existing shadcn component (Button, Card,
+   Input, ...) automatically re-themes inside this wrapper with zero
+   per-component changes, while the admin console outside it keeps the
+   original neutral zinc theme untouched. */
+.storefront {
+  --background: var(--color-ivory);
+  --foreground: var(--color-brown-deep);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--color-brown-deep);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--color-brown-deep);
+  --primary: var(--color-brown-deep);
+  --primary-foreground: var(--color-ivory);
+  --secondary: var(--color-champagne);
+  --secondary-foreground: var(--color-brown-deep);
+  --muted: oklch(0.96 0.015 85);
+  --muted-foreground: oklch(0.5 0.03 55);
+  --accent: var(--color-gold);
+  --accent-foreground: var(--color-brown-deep);
+  --border: oklch(0.9 0.02 80);
+  --input: oklch(0.9 0.02 80);
+  --ring: var(--color-gold);
+  --radius: 0.4rem;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -126,5 +166,11 @@
   }
   html {
     @apply font-sans;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display-serif), serif;
   }
 }
