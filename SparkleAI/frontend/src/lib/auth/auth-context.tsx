@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useCallback, useContext, useMemo } from "react";
+import { createContext, useCallback, useContext, useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { apiClient, API_BASE_URL } from "@/lib/api/client";
@@ -34,7 +34,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const queryClient = useQueryClient();
   const router = useRouter();
 
-  const hasToken = typeof window !== "undefined" && !!authCookies.getAccessToken();
+  // Plain (non-state) reads of the cookie don't cause a re-render when
+  // login()/logout() change it, which left `enabled` below permanently
+  // stuck at whatever it was on first mount (false, pre-login) — the query
+  // never turned on and the dashboard sat on its loading skeleton forever.
+  // State makes it reactive.
+  const [hasToken, setHasToken] = useState(
+    () => typeof window !== "undefined" && !!authCookies.getAccessToken(),
+  );
 
   const meQuery = useQuery({
     queryKey: ME_QUERY_KEY,
@@ -62,6 +69,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         throw parseApiError(res.status, body);
       }
       authCookies.setTokens(body.access_token, body.refresh_token);
+      setHasToken(true);
       await queryClient.invalidateQueries({ queryKey: ME_QUERY_KEY });
       await queryClient.refetchQueries({ queryKey: ME_QUERY_KEY });
     },
@@ -70,6 +78,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const logout = useCallback(() => {
     authCookies.clearAll();
+    setHasToken(false);
     queryClient.setQueryData(ME_QUERY_KEY, undefined);
     queryClient.clear();
     router.push("/login");
