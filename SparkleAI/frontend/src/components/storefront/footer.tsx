@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Gem, ShieldCheck, RefreshCw } from "lucide-react";
 import { CATEGORIES } from "@/lib/storefront/config";
 
 export function Footer() {
@@ -34,6 +35,19 @@ export function Footer() {
           <span className="text-muted-foreground">Our craftsmanship</span>
           <span className="text-muted-foreground">Ethical sourcing</span>
           <span className="text-muted-foreground">Find a store</span>
+        </div>
+      </div>
+      <div className="border-t border-border/70 py-6">
+        <div className="mx-auto flex max-w-7xl flex-col items-center gap-4 px-4 sm:flex-row sm:justify-center sm:gap-8">
+          <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
+            <Gem className="size-3.5 text-gold-deep" /> Certified purity
+          </span>
+          <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
+            <ShieldCheck className="size-3.5 text-gold-deep" /> Ethically sourced
+          </span>
+          <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
+            <RefreshCw className="size-3.5 text-gold-deep" /> Lifetime exchange
+          </span>
         </div>
       </div>
       <div className="border-t border-border/70 py-4 text-center text-xs text-muted-foreground">

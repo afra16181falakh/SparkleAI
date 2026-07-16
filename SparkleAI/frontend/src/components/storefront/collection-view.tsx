@@ -42,6 +42,9 @@ export function CollectionView({ category }: { category?: CategoryValue }) {
       <div className="mb-8 flex flex-col gap-2">
         <h1 className="font-display text-3xl font-semibold text-brown-deep sm:text-4xl">{title}</h1>
         {search && <p className="text-sm text-muted-foreground">Results for &ldquo;{search}&rdquo;</p>}
+        <p className="text-sm text-muted-foreground md:hidden">
+          {products.data ? `${products.data.total} pieces` : ""}
+        </p>
       </div>
 
       <div className="flex gap-8">
@@ -60,9 +63,17 @@ export function CollectionView({ category }: { category?: CategoryValue }) {
             >
               <SlidersHorizontal className="size-4" /> Filters
             </Button>
-            <p className="hidden text-sm text-muted-foreground md:block">
-              {products.data ? `${products.data.total} pieces` : ""}
-            </p>
+            <div className="hidden items-center gap-2 md:flex">
+              <p className="text-sm text-muted-foreground">{products.data ? `${products.data.total} pieces` : ""}</p>
+              {category && (
+                <Link
+                  href="/collections"
+                  className="flex items-center gap-1 rounded-full bg-secondary px-2.5 py-1 text-xs font-medium text-gold-deep transition-colors hover:bg-secondary/70"
+                >
+                  {categoryLabel(category)} <X className="size-3" />
+                </Link>
+              )}
+            </div>
             <Select value={sort} onValueChange={(value) => value && setSort(value)}>
               <SelectTrigger className="ml-auto w-48">
                 <SelectValue />
@@ -96,9 +107,10 @@ export function CollectionView({ category }: { category?: CategoryValue }) {
           )}
 
           {products.data && products.data.items.length === 0 && (
-            <div className="flex flex-col items-center gap-2 py-20 text-center">
+            <div className="flex flex-col items-center gap-3 py-20 text-center">
               <p className="font-medium text-brown-deep">No pieces found</p>
               <p className="text-sm text-muted-foreground">Try a different category or search term.</p>
+              <Button variant="outline" size="sm" className="mt-1" render={<Link href="/collections">Browse all collections</Link>} />
             </div>
           )}
 

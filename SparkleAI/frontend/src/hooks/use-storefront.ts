@@ -37,6 +37,18 @@ export function useStorefrontProducts(filters: ProductFilters = {}) {
   });
 }
 
+/**
+ * No batch "products by id list" endpoint exists — pragmatically pulls one
+ * page of the catalog and filters client-side. Shared by the wishlist and
+ * recently-viewed rail. Fine at demo/MVP catalog sizes.
+ */
+export function useStorefrontProductsByIds(ids: string[]) {
+  const query = useStorefrontProducts({ pageSize: 100 });
+  const items = query.data?.items.filter((p) => ids.includes(p.id)) ?? [];
+  const ordered = ids.map((id) => items.find((p) => p.id === id)).filter((p): p is NonNullable<typeof p> => !!p);
+  return { ...query, data: query.data ? { ...query.data, items: ordered } : undefined };
+}
+
 export function useStorefrontProduct(productId: string | undefined) {
   return useQuery({
     queryKey: ["storefront", "product", productId],
