@@ -35,7 +35,10 @@ interface CartContextValue {
 }
 
 const CartContext = createContext<CartContextValue | null>(null);
-const STORAGE_KEY = "sparkleai_storefront_cart_local_only";
+// Bump the "_v2" suffix whenever mock catalog data (names/prices/currency)
+// changes shape — old localStorage entries cache a snapshot at add-time and
+// would otherwise show stale names/prices (e.g. old USD prices) forever.
+const STORAGE_KEY = "sparkleai_storefront_cart_local_only_v2";
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);

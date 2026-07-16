@@ -33,7 +33,7 @@ export function Header() {
   }
 
   const subtotal = cart.items.reduce((sum, i) => sum + Number(i.price) * i.quantity, 0);
-  const currency = cart.items[0]?.currency ?? "USD";
+  const currency = cart.items[0]?.currency ?? "INR";
 
   return (
     <header className="sticky top-0 z-40 border-b border-border/70 bg-background/95 backdrop-blur-sm">
