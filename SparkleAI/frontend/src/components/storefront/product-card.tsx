@@ -8,7 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { useWishlist } from "@/lib/storefront/wishlist-context";
 import { useCart } from "@/lib/storefront/cart-context";
 import { useTryOn } from "@/lib/storefront/tryon-context";
-import { categoryLabel, isWithinDays } from "@/lib/storefront/config";
+import { categoryLabel, isWithinDays, formatPrice } from "@/lib/storefront/config";
 import { cn } from "@/lib/utils";
 import type { components } from "@/lib/api/schema";
 
@@ -80,7 +80,7 @@ export function ProductCard({ product }: { product: Product }) {
         </Link>
         <div className="mt-1 flex items-center justify-between">
           <span className="font-display text-base font-semibold text-brown-deep">
-            {product.currency} {product.price}
+            {formatPrice(product.price, product.currency)}
           </span>
           <button
             aria-label="Add to bag"

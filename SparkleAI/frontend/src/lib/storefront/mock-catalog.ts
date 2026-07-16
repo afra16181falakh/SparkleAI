@@ -12,7 +12,9 @@
  * bypassed or faked.
  *
  * Images: Unsplash, free-to-use under the Unsplash License (no attribution
- * required). Not real product photography for any brand.
+ * required). Not real product photography for any brand. Every image was
+ * downloaded and visually checked to actually match its assigned category
+ * before being wired in here — an earlier pass had label/image mismatches.
  */
 import type { components } from "@/lib/api/schema";
 
@@ -28,7 +30,7 @@ function img(id: string): string {
 function mockProduct(overrides: Partial<Product> & Pick<Product, "id" | "sku" | "name" | "category" | "price" | "thumbnail_url">): Product {
   return {
     tenant_id: MOCK_TENANT_ID,
-    currency: "USD",
+    currency: "INR",
     status: "active",
     description: null,
     created_at: now,
@@ -41,74 +43,74 @@ export const MOCK_CATALOG: Product[] = [
   mockProduct({
     id: "mock-necklace-1",
     sku: "MOCK-NK-001",
-    name: "Ivory Bloom Diamond Necklace",
+    name: "Ivory Pearl Strand Necklace",
     category: "necklace",
-    price: "2450.00",
-    description: "A radiant floral-inspired necklace, hand-set with brilliant-cut stones.",
+    price: "68000",
+    description: "A classic strand of lustrous pearls, finished with a jewelled clasp.",
     thumbnail_url: img("1515562141207-7a88fb7ce338"),
   }),
   mockProduct({
     id: "mock-necklace-2",
     sku: "MOCK-NK-002",
-    name: "Champagne Halo Pendant",
+    name: "Layered Charm Necklace",
     category: "necklace",
-    price: "1180.00",
-    description: "A delicate solitaire pendant on a fine chain, for everyday elegance.",
-    thumbnail_url: img("1611591437281-460bfbe1220a"),
+    price: "42500",
+    description: "Delicate layered chains with a crescent and gem-cut charm.",
+    thumbnail_url: img("1599643478518-a784e5dc4c8f"),
   }),
   mockProduct({
     id: "mock-earring-1",
     sku: "MOCK-ER-001",
-    name: "Gilded Drop Earrings",
+    name: "Emerald Drop Earrings",
     category: "earring",
-    price: "890.00",
-    description: "Statement drop earrings finished in warm gold tones.",
-    thumbnail_url: img("1603561591411-07134e71a2a9"),
+    price: "89000",
+    description: "Statement drop earrings with emerald-cut stone detailing.",
+    thumbnail_url: img("1535632066927-ab7c9ab60908"),
   }),
   mockProduct({
     id: "mock-earring-2",
     sku: "MOCK-ER-002",
-    name: "Champagne Stud Earrings",
+    name: "Gold Hoop Earrings",
     category: "earring",
-    price: "540.00",
-    description: "Classic studs with a soft champagne sparkle, made for daily wear.",
-    thumbnail_url: img("1599643478518-a784e5dc4c8f"),
+    price: "28500",
+    description: "Everyday hoops in polished gold-tone metal.",
+    thumbnail_url: img("1600721391776-b5cd0e0048f9"),
   }),
   mockProduct({
     id: "mock-ring-1",
     sku: "MOCK-RG-001",
-    name: "Brown Gold Halo Ring",
+    name: "Rose Halo Cocktail Ring",
     category: "ring",
-    price: "3200.00",
-    description: "A halo-set centerpiece ring in warm gold, designed to catch the light.",
-    thumbnail_url: img("1535632066927-ab7c9ab60908"),
+    price: "95000",
+    description: "A rose-cut centre stone framed by a brilliant halo setting.",
+    thumbnail_url: img("1603561591411-07134e71a2a9"),
   }),
   mockProduct({
     id: "mock-ring-2",
     sku: "MOCK-RG-002",
-    name: "Ivory Solitaire Ring",
+    name: "Gemstone Stack Ring Set",
     category: "ring",
-    price: "2750.00",
-    description: "A timeless solitaire setting, polished to a mirror finish.",
-    thumbnail_url: img("1573408301185-9146fe634ad0"),
+    price: "54000",
+    description: "Mixed gemstone rings designed to be stacked or worn alone.",
+    thumbnail_url: img("1608042314453-ae338d80c427"),
+  }),
+  mockProduct({
+    id: "mock-bangle-1",
+    sku: "MOCK-BN-001",
+    name: "Rose Gold Motif Bangle",
+    category: "bangle",
+    price: "76000",
+    description: "A rigid bangle in rose gold with a repeating jewelled motif.",
+    thumbnail_url: img("1611591437281-460bfbe1220a"),
   }),
   mockProduct({
     id: "mock-bracelet-1",
     sku: "MOCK-BR-001",
-    name: "Gold Link Bracelet",
+    name: "Diamond Tennis Bracelet",
     category: "bracelet",
-    price: "760.00",
-    description: "A substantial link bracelet in polished gold-tone metal.",
-    thumbnail_url: img("1506630448388-4e683c67ddb0"),
-  }),
-  mockProduct({
-    id: "mock-bracelet-2",
-    sku: "MOCK-BR-002",
-    name: "Champagne Tennis Bracelet",
-    category: "bracelet",
-    price: "1640.00",
+    price: "112000",
     description: "A continuous line of brilliant stones in a classic tennis setting.",
-    thumbnail_url: img("1611085583191-a3b181a88401"),
+    thumbnail_url: img("1506630448388-4e683c67ddb0"),
   }),
 ];
 

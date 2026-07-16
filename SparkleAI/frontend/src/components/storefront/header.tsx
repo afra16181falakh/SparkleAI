@@ -13,7 +13,7 @@ import {
   SheetTitle,
   SheetFooter,
 } from "@/components/ui/sheet";
-import { CATEGORIES } from "@/lib/storefront/config";
+import { CATEGORIES, formatPrice } from "@/lib/storefront/config";
 import { useCart } from "@/lib/storefront/cart-context";
 import { useWishlist } from "@/lib/storefront/wishlist-context";
 import { cn } from "@/lib/utils";
@@ -168,7 +168,7 @@ export function Header() {
                         </button>
                       </div>
                       <p className="text-sm text-muted-foreground">
-                        {item.currency} {item.price}
+                        {formatPrice(item.price, item.currency)}
                       </p>
                       <div className="flex items-center gap-2">
                         <button
@@ -194,9 +194,7 @@ export function Header() {
           <SheetFooter className={cn(cart.items.length === 0 && "hidden")}>
             <div className="flex items-center justify-between text-sm font-medium">
               <span>Subtotal</span>
-              <span>
-                {currency} {subtotal.toFixed(2)}
-              </span>
+              <span>{formatPrice(subtotal, currency)}</span>
             </div>
             <p className="text-xs text-muted-foreground">
               Demo bag for this preview — checkout isn&apos;t wired up yet.

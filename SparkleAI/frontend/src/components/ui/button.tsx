@@ -44,11 +44,17 @@ function Button({
   className,
   variant = "default",
   size = "default",
+  nativeButton,
   ...props
 }: ButtonPrimitive.Props & VariantProps<typeof buttonVariants>) {
+  // Composing onto a non-<button> element (render={<Link .../>}) isn't a
+  // native button — default nativeButton to false in that case so Base UI
+  // doesn't warn about missing native button semantics on an <a>.
+  const resolvedNativeButton = nativeButton ?? !props.render;
   return (
     <ButtonPrimitive
       data-slot="button"
+      nativeButton={resolvedNativeButton}
       className={cn(buttonVariants({ variant, size, className }))}
       {...props}
     />

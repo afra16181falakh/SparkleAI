@@ -33,3 +33,18 @@ export function categoryLabel(value: string): string {
 export function isWithinDays(isoDate: string, days: number): boolean {
   return Date.now() - new Date(isoDate).getTime() < days * 24 * 60 * 60 * 1000;
 }
+
+const CURRENCY_FORMATTERS: Record<string, Intl.NumberFormat> = {};
+
+/** Locale-aware price formatting (₹1,85,000 for INR, $2,450 for USD, etc). */
+export function formatPrice(price: string | number, currency: string): string {
+  const amount = typeof price === "string" ? Number(price) : price;
+  if (Number.isNaN(amount)) return `${currency} ${price}`;
+  const key = currency;
+  CURRENCY_FORMATTERS[key] ??= new Intl.NumberFormat(currency === "INR" ? "en-IN" : "en-US", {
+    style: "currency",
+    currency,
+    maximumFractionDigits: currency === "INR" ? 0 : 2,
+  });
+  return CURRENCY_FORMATTERS[key].format(amount);
+}

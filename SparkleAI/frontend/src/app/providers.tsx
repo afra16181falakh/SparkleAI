@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { QueryClientProvider } from "@tanstack/react-query";
-import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { Toaster } from "@/components/ui/sonner";
 import { createQueryClient } from "@/lib/query-client";
 import { AuthProvider } from "@/lib/auth/auth-context";
@@ -16,7 +15,6 @@ export function Providers({ children }: { children: React.ReactNode }) {
         {children}
         <Toaster richColors position="top-right" />
       </AuthProvider>
-      {process.env.NODE_ENV === "development" && <ReactQueryDevtools initialIsOpen={false} />}
     </QueryClientProvider>
   );
 }

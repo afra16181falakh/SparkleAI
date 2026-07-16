@@ -17,7 +17,7 @@ import {
   useStorefrontProductsByIds,
   trackEvent,
 } from "@/hooks/use-storefront";
-import { categoryLabel } from "@/lib/storefront/config";
+import { categoryLabel, formatPrice } from "@/lib/storefront/config";
 import { recordRecentlyViewed, useRecentlyViewed } from "@/lib/storefront/recently-viewed";
 import { isAppError } from "@/lib/api/errors";
 
@@ -118,7 +118,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
             </div>
 
             <p className="font-display text-3xl font-semibold text-brown-deep">
-              {p.currency} {p.price}
+              {formatPrice(p.price, p.currency)}
             </p>
 
             {p.description && <p className="text-sm leading-relaxed text-muted-foreground">{p.description}</p>}
