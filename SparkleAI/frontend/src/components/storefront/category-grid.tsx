@@ -12,8 +12,8 @@ const ICONS: Record<string, typeof Gem> = {
 
 export function CategoryGrid() {
   return (
-    <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-      <div className="mb-6 flex flex-col items-center gap-2 text-center">
+    <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <div className="mb-5 flex flex-col items-center gap-2 text-center">
         <h2 className="font-display text-3xl font-semibold text-brown-deep">Shop by category</h2>
         <p className="text-sm text-muted-foreground">Every piece is ready for AI virtual try-on</p>
       </div>

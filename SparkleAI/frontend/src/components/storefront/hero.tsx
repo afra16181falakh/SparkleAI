@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 export function Hero() {
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-champagne/60 via-ivory to-background">
-      <div className="mx-auto flex max-w-7xl flex-col items-center gap-6 px-4 py-16 text-center sm:px-6 sm:py-20 lg:px-8">
+      <div className="mx-auto flex max-w-7xl flex-col items-center gap-5 px-4 py-12 text-center sm:px-6 sm:py-16 lg:px-8">
         <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-background/70 px-3 py-1 text-xs font-medium tracking-wide text-gold-deep">
           <Sparkles className="size-3.5" /> AI Virtual Try-On, now live
         </span>

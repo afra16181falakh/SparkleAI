@@ -22,8 +22,8 @@ interface ProductRailProps {
 
 export function ProductRail({ title, subtitle, viewAllHref, query }: ProductRailProps) {
   return (
-    <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-      <div className="mb-6 flex items-end justify-between gap-4">
+    <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <div className="mb-5 flex items-end justify-between gap-4">
         <div>
           <h2 className="font-display text-3xl font-semibold text-brown-deep">{title}</h2>
           {subtitle && <p className="mt-1 text-sm text-muted-foreground">{subtitle}</p>}
