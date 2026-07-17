@@ -112,7 +112,96 @@ export const MOCK_CATALOG: Product[] = [
     description: "A continuous line of brilliant stones in a classic tennis setting.",
     thumbnail_url: img("1506630448388-4e683c67ddb0"),
   }),
+  mockProduct({
+    id: "mock-ring-3",
+    sku: "MOCK-RG-003",
+    name: "Classic Solitaire Engagement Ring",
+    category: "ring",
+    price: "148000",
+    description: "A single brilliant-cut diamond on a polished band — the timeless way to propose.",
+    thumbnail_url: img("1564919783135-b9b75825aced"),
+  }),
+  mockProduct({
+    id: "mock-ring-4",
+    sku: "MOCK-RG-004",
+    name: "Pave Halo Engagement Ring",
+    category: "ring",
+    price: "165000",
+    description: "A round centre stone lifted by a pavé halo, cast in warm gold for a soft glow.",
+    thumbnail_url: img("1640405172860-076f1ef62ea5"),
+  }),
+  mockProduct({
+    id: "mock-ring-5",
+    sku: "MOCK-RG-005",
+    name: "Turquoise Statement Ring",
+    category: "ring",
+    price: "58000",
+    description: "An oversized turquoise stone in an ornate gold-tone setting, built to be noticed.",
+    thumbnail_url: img("1778759335316-72d5c55683d2"),
+  }),
+  mockProduct({
+    id: "mock-necklace-3",
+    sku: "MOCK-NK-003",
+    name: "Bridal Necklace & Earring Set",
+    category: "necklace",
+    price: "185000",
+    description: "A netted gold bridal set — necklace and matching drop earrings for wedding day layering.",
+    thumbnail_url: img("1758995115682-1452a1a9e35b"),
+  }),
+  mockProduct({
+    id: "mock-necklace-4",
+    sku: "MOCK-NK-004",
+    name: "Gold Rope Chain Necklace",
+    category: "necklace",
+    price: "72000",
+    description: "A thick, twisted gold rope chain that carries its own weight as a standalone piece.",
+    thumbnail_url: img("1585711715631-1e6bf224f092"),
+  }),
+  mockProduct({
+    id: "mock-earring-3",
+    sku: "MOCK-ER-003",
+    name: "Rose Gold Interlock Hoops",
+    category: "earring",
+    price: "36500",
+    description: "Sculptural rose gold hoops with a smooth, interlocking silhouette.",
+    thumbnail_url: img("1655255114527-d0a834d9a774"),
+  }),
+  mockProduct({
+    id: "mock-bangle-2",
+    sku: "MOCK-BN-002",
+    name: "Jewelled Gold Bangle Stack",
+    category: "bangle",
+    price: "134000",
+    description: "A stack of textured, stone-studded bangles worn together for a bridal armful.",
+    thumbnail_url: img("1611107683227-e9060eccd846"),
+  }),
 ];
+
+/**
+ * Occasion tagging — editorial only (see OCCASIONS in config.ts), not a
+ * backend field. Most pieces fit more than one occasion.
+ */
+export const MOCK_OCCASIONS: Record<string, string[]> = {
+  "mock-necklace-1": ["wedding", "anniversary"],
+  "mock-necklace-2": ["everyday", "festive"],
+  "mock-necklace-3": ["wedding"],
+  "mock-necklace-4": ["everyday", "festive"],
+  "mock-earring-1": ["wedding", "festive"],
+  "mock-earring-2": ["everyday"],
+  "mock-earring-3": ["everyday", "festive"],
+  "mock-ring-1": ["festive", "anniversary"],
+  "mock-ring-2": ["everyday", "festive"],
+  "mock-ring-3": ["proposal"],
+  "mock-ring-4": ["proposal"],
+  "mock-ring-5": ["festive"],
+  "mock-bangle-1": ["wedding", "festive"],
+  "mock-bangle-2": ["wedding", "festive"],
+  "mock-bracelet-1": ["anniversary", "wedding"],
+};
+
+export function productsForOccasion(occasion: string): Product[] {
+  return MOCK_CATALOG.filter((p) => MOCK_OCCASIONS[p.id]?.includes(occasion));
+}
 
 export function isMockProductId(id: string): boolean {
   return id.startsWith("mock-");

@@ -24,6 +24,26 @@ export function categoryLabel(value: string): string {
 }
 
 /**
+ * Occasion collections are a demo-only curation on top of the mock catalog
+ * (see mock-catalog.ts::MOCK_OCCASIONS) — the backend's ProductOut has no
+ * occasion field, so these aren't a real taxonomy, just editorial groupings
+ * for browsing.
+ */
+export const OCCASIONS = [
+  { value: "wedding", label: "Wedding", tagline: "Statement pieces for the big day" },
+  { value: "proposal", label: "Proposal", tagline: "Rings to mark the moment you ask" },
+  { value: "festive", label: "Festive", tagline: "Bold gold for celebrations" },
+  { value: "anniversary", label: "Anniversary", tagline: "Timeless pieces to mark milestones" },
+  { value: "everyday", label: "Everyday", tagline: "Light, wearable pieces for daily life" },
+] as const;
+
+export type OccasionValue = (typeof OCCASIONS)[number]["value"];
+
+export function occasionLabel(value: string): string {
+  return OCCASIONS.find((o) => o.value === value)?.label ?? value;
+}
+
+/**
  * Plain (non-component, non-hook) helper — React Compiler's purity check
  * flags a direct Date.now() call inside a component body as an impure
  * render, since the same component could otherwise be expected to render

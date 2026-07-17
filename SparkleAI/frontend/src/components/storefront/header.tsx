@@ -59,6 +59,9 @@ export function Header() {
           <Link href="/collections" className="transition-colors hover:text-gold-deep">
             All Collections
           </Link>
+          <Link href="/occasions" className="transition-colors hover:text-gold-deep">
+            Occasions
+          </Link>
         </nav>
 
         <form onSubmit={submitSearch} className="ml-auto hidden max-w-56 flex-1 items-center gap-2 sm:flex">
@@ -127,6 +130,13 @@ export function Header() {
               onClick={() => setMobileOpen(false)}
             >
               All Collections
+            </Link>
+            <Link
+              href="/occasions"
+              className="rounded-md px-3 py-3 text-base font-medium transition-colors hover:bg-secondary"
+              onClick={() => setMobileOpen(false)}
+            >
+              Occasions
             </Link>
             <Link
               href="/wishlist"

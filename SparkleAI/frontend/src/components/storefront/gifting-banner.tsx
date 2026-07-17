@@ -1,15 +1,13 @@
 import Link from "next/link";
 
 /**
- * There's no "occasion"/"gifting collection" concept on the backend — these
- * are static editorial groupings that link to real category filters, not a
- * fetched merchandising taxonomy. Labeling this here rather than pretending
- * it's backend-driven.
+ * Editorial teasers into the occasion collections (see lib/storefront/config.ts
+ * OCCASIONS + mock-catalog.ts MOCK_OCCASIONS) — not a backend-driven taxonomy.
  */
 const EDITS = [
-  { title: "The Wedding Edit", copy: "Statement necklaces and bangles for the big day.", href: "/collections/necklace" },
-  { title: "Everyday Elegance", copy: "Earrings and rings light enough to wear daily.", href: "/collections/earring" },
-  { title: "Gifts They'll Treasure", copy: "Bracelets and bangles for every celebration.", href: "/collections/bracelet" },
+  { title: "The Wedding Edit", copy: "Statement necklaces and bangles for the big day.", href: "/occasions/wedding" },
+  { title: "Proposal Ready", copy: "Rings to mark the moment you ask.", href: "/occasions/proposal" },
+  { title: "Gifts They'll Treasure", copy: "Festive gold for every celebration.", href: "/occasions/festive" },
 ];
 
 export function GiftingBanner() {
