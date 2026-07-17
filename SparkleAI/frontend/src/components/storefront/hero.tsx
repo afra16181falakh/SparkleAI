@@ -9,7 +9,7 @@ export function Hero() {
         <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-background/70 px-3 py-1 text-xs font-medium tracking-wide text-gold-deep">
           <Sparkles className="size-3.5" /> AI Virtual Try-On, now live
         </span>
-        <h1 className="font-display max-w-2xl text-4xl font-semibold leading-tight text-brown-deep sm:text-5xl md:text-6xl">
+        <h1 className="font-display max-w-2xl text-4xl font-semibold leading-[1.1] text-brown-deep sm:text-5xl md:text-6xl">
           Jewelry you can see on yourself, before it ever arrives
         </h1>
         <p className="max-w-xl text-base text-muted-foreground sm:text-lg">
