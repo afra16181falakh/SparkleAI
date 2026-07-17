@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
  */
 export function FindInStore() {
   return (
-    <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
+    <section className="mx-auto max-w-7xl px-4 pb-12 sm:px-6 lg:px-8">
       <div className="flex flex-col items-center gap-4 rounded-2xl border border-border/70 bg-card px-6 py-10 text-center transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
         <MapPin className="size-8 text-gold-deep" />
         <h3 className="font-display text-2xl font-semibold text-brown-deep">Prefer to see it in person?</h3>

@@ -4,8 +4,8 @@ import { Button } from "@/components/ui/button";
 
 export function TryOnCtaBlock() {
   return (
-    <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-      <div className="grid items-center gap-10 rounded-2xl bg-brown-deep px-6 py-12 text-ivory sm:px-12 md:grid-cols-2">
+    <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <div className="grid items-center gap-10 rounded-2xl bg-brown-deep px-6 py-10 text-ivory sm:px-12 md:grid-cols-2">
         <div className="flex flex-col gap-4">
           <span className="w-fit rounded-full bg-ivory/10 px-3 py-1 text-xs font-medium tracking-wide text-gold">
             AI VIRTUAL TRY-ON

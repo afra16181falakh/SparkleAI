@@ -12,7 +12,7 @@ const POINTS = [
 export function TrustStrip() {
   return (
     <section className="border-y border-border/70 bg-champagne/30">
-      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-8 px-4 py-14 sm:px-6 md:grid-cols-3 lg:grid-cols-6 lg:px-8">
+      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-8 px-4 py-10 sm:px-6 md:grid-cols-3 lg:grid-cols-6 lg:px-8">
         {POINTS.map((p) => (
           <div
             key={p.title}

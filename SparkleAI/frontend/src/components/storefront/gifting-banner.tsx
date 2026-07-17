@@ -12,8 +12,8 @@ const EDITS = [
 
 export function GiftingBanner() {
   return (
-    <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-      <div className="mb-8 flex flex-col items-center gap-2 text-center">
+    <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <div className="mb-6 flex flex-col items-center gap-2 text-center">
         <h2 className="font-display text-3xl font-semibold text-brown-deep">Gifting, made personal</h2>
         <p className="text-sm text-muted-foreground">Curated edits for every occasion</p>
       </div>
