@@ -27,7 +27,7 @@ export function PdpGallery({ images, alt }: { images: string[]; alt: string }) {
               key={src + i}
               onClick={() => setActive(i)}
               className={cn(
-                "relative size-16 shrink-0 overflow-hidden rounded-lg border-2 transition-colors",
+                "relative size-16 shrink-0 overflow-hidden rounded-lg border-2 transition-all duration-200 hover:-translate-y-0.5 hover:opacity-90",
                 active === i ? "border-gold" : "border-transparent",
               )}
             >

@@ -196,12 +196,14 @@ export function Header() {
               <span>Subtotal</span>
               <span>{formatPrice(subtotal, currency)}</span>
             </div>
-            <p className="text-xs text-muted-foreground">
-              Demo bag for this preview — checkout isn&apos;t wired up yet.
-            </p>
-            <Button className="w-full" disabled>
-              Proceed to checkout
-            </Button>
+            <Button
+              className="w-full"
+              render={
+                <Link href="/checkout" onClick={() => setCartOpen(false)}>
+                  Proceed to checkout
+                </Link>
+              }
+            />
           </SheetFooter>
         </SheetContent>
       </Sheet>

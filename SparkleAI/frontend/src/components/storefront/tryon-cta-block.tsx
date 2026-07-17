@@ -20,15 +20,15 @@ export function TryOnCtaBlock() {
           </div>
         </div>
         <div className="flex flex-col gap-4">
-          <div className="flex items-center gap-3 rounded-lg bg-ivory/5 p-4">
+          <div className="flex items-center gap-3 rounded-lg bg-ivory/5 p-4 transition-all duration-200 hover:-translate-y-0.5 hover:bg-ivory/10">
             <Camera className="size-5 shrink-0 text-gold" />
             <p className="text-sm text-ivory/90">Live camera preview — see the piece move with you</p>
           </div>
-          <div className="flex items-center gap-3 rounded-lg bg-ivory/5 p-4">
+          <div className="flex items-center gap-3 rounded-lg bg-ivory/5 p-4 transition-all duration-200 hover:-translate-y-0.5 hover:bg-ivory/10">
             <ImageUp className="size-5 shrink-0 text-gold" />
             <p className="text-sm text-ivory/90">Upload a photo and preview it at your own pace</p>
           </div>
-          <div className="flex items-center gap-3 rounded-lg bg-ivory/5 p-4">
+          <div className="flex items-center gap-3 rounded-lg bg-ivory/5 p-4 transition-all duration-200 hover:-translate-y-0.5 hover:bg-ivory/10">
             <ShieldCheck className="size-5 shrink-0 text-gold" />
             <p className="text-sm text-ivory/90">Your photos stay private to your session</p>
           </div>

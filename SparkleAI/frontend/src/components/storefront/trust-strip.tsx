@@ -14,7 +14,10 @@ export function TrustStrip() {
     <section className="border-y border-border/70 bg-champagne/30">
       <div className="mx-auto grid max-w-7xl grid-cols-2 gap-8 px-4 py-14 sm:px-6 md:grid-cols-3 lg:grid-cols-6 lg:px-8">
         {POINTS.map((p) => (
-          <div key={p.title} className="flex flex-col items-center gap-2 text-center">
+          <div
+            key={p.title}
+            className="flex flex-col items-center gap-2 rounded-lg p-2 text-center transition-transform duration-200 hover:-translate-y-0.5"
+          >
             <p.icon className="size-6 text-gold-deep" />
             <p className="text-sm font-medium text-brown-deep">{p.title}</p>
             <p className="text-xs text-muted-foreground">{p.body}</p>

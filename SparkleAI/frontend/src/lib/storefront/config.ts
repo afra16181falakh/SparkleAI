@@ -34,6 +34,11 @@ export function isWithinDays(isoDate: string, days: number): boolean {
   return Date.now() - new Date(isoDate).getTime() < days * 24 * 60 * 60 * 1000;
 }
 
+/** Same rationale as isWithinDays above — keeps the impure Date.now() call out of component render bodies. */
+export function generateOrderNumber(): string {
+  return `SPK-${Date.now().toString(36).toUpperCase()}`;
+}
+
 const CURRENCY_FORMATTERS: Record<string, Intl.NumberFormat> = {};
 
 /** Locale-aware price formatting (₹1,85,000 for INR, $2,450 for USD, etc). */

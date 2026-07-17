@@ -16,7 +16,11 @@ export function Footer() {
         <div className="flex flex-col gap-2 text-sm">
           <p className="mb-1 font-medium text-brown-deep">Shop</p>
           {CATEGORIES.map((c) => (
-            <Link key={c.value} href={`/collections/${c.value}`} className="text-muted-foreground hover:text-gold-deep">
+            <Link
+              key={c.value}
+              href={`/collections/${c.value}`}
+              className="w-fit text-muted-foreground transition-colors hover:translate-x-0.5 hover:text-gold-deep"
+            >
               {c.label}
             </Link>
           ))}
@@ -24,17 +28,31 @@ export function Footer() {
 
         <div className="flex flex-col gap-2 text-sm">
           <p className="mb-1 font-medium text-brown-deep">Help</p>
-          <span className="text-muted-foreground">Shipping &amp; returns</span>
-          <span className="text-muted-foreground">Size guide</span>
-          <span className="text-muted-foreground">Care &amp; maintenance</span>
-          <span className="text-muted-foreground">Contact us</span>
+          <Link href="/shipping-returns" className="w-fit text-muted-foreground transition-colors hover:translate-x-0.5 hover:text-gold-deep">
+            Shipping &amp; returns
+          </Link>
+          <Link href="/size-guide" className="w-fit text-muted-foreground transition-colors hover:translate-x-0.5 hover:text-gold-deep">
+            Size guide
+          </Link>
+          <Link href="/care-maintenance" className="w-fit text-muted-foreground transition-colors hover:translate-x-0.5 hover:text-gold-deep">
+            Care &amp; maintenance
+          </Link>
+          <Link href="/contact" className="w-fit text-muted-foreground transition-colors hover:translate-x-0.5 hover:text-gold-deep">
+            Contact us
+          </Link>
         </div>
 
         <div className="flex flex-col gap-2 text-sm">
           <p className="mb-1 font-medium text-brown-deep">Brand</p>
-          <span className="text-muted-foreground">Our craftsmanship</span>
-          <span className="text-muted-foreground">Ethical sourcing</span>
-          <span className="text-muted-foreground">Find a store</span>
+          <Link href="/craftsmanship" className="w-fit text-muted-foreground transition-colors hover:translate-x-0.5 hover:text-gold-deep">
+            Our craftsmanship
+          </Link>
+          <Link href="/ethical-sourcing" className="w-fit text-muted-foreground transition-colors hover:translate-x-0.5 hover:text-gold-deep">
+            Ethical sourcing
+          </Link>
+          <Link href="/stores" className="w-fit text-muted-foreground transition-colors hover:translate-x-0.5 hover:text-gold-deep">
+            Find a store
+          </Link>
         </div>
       </div>
       <div className="border-t border-border/70 py-6">
