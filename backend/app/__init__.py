@@ -1,0 +1,3 @@
+"""
+SparkleAI Backend Application Package.
+"""

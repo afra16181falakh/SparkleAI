@@ -1,0 +1,35 @@
+=== GENERATED PROMPT LOG ===
+Timestamp   : 2026-07-31T13:09:51.420452
+Product ID  : ring1
+Product Name: Ring1
+Category    : ring
+Version     : 2.0.0
+===========================
+
+TASK: Perform a high-end commercial virtual try-on edit placing the reference jewellery 'Ring1' onto the person in the photo.
+
+PRESERVATION REQUIREMENTS:
+• Preserve the supplied jewellery 'Ring1' (ID: ring1) exactly as provided in the reference image.
+• Retain exact jewellery design, gemstones, metal color, surface texture, engraving, proportions, and fine details.
+• Retain the person's facial identity, skin tone, facial features, hairstyle, body pose, and expression completely unchanged.
+• Retain the person's clothing, fabrics, neckline, and attire intact.
+• Retain the background environment, scene composition, and lighting setup unmodified.
+
+CATEGORY INSTRUCTIONS (RING):
+• Place the supplied ring 'Ring1' naturally on the person's finger.
+• Ensure it appears realistically worn and follows the person's hand pose.
+• Match existing lighting, reflections, perspective, and shadows.
+• Preserve the jewellery exactly as provided.
+
+UNIVERSAL NEGATIVE CONSTRAINTS (DO NOT):
+• DO NOT redesign the jewellery.
+• DO NOT change the jewellery shape or proportions.
+• DO NOT replace or modify gemstones.
+• DO NOT change the metal colour or texture.
+• DO NOT modify facial features, skin tone, or hairstyle.
+• DO NOT change clothing or body pose.
+• DO NOT alter the background or crop/recompose the image.
+
+OUTPUT QUALITY & PHOTOREALISM:
+• Produce a commercial-quality jewellery advertisement photo.
+• Ensure seamless visual integration with natural depth, realistic contact shadows, specular reflections, and correct occlusion.

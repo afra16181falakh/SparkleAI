@@ -1,0 +1,25 @@
+{
+    "face1": {
+        "diamond": "D:\\Virtual_Jewellery_Tryon\\backend\\tryon_repository\\faces\\face1\\face1_diamond.png",
+        "emerald": "D:\\Virtual_Jewellery_Tryon\\backend\\tryon_repository\\faces\\face1\\face1_emerald.png",
+        "simple_pendant": "D:\\Virtual_Jewellery_Tryon\\backend\\tryon_repository\\faces\\face1\\face1_simple_pendant.png"
+    },
+    "face2": {
+        "gold": "D:\\Virtual_Jewellery_Tryon\\backend\\tryon_repository\\faces\\face2\\face2_gold.png"
+    },
+    "face3": {
+        "gold": "D:\\Virtual_Jewellery_Tryon\\backend\\tryon_repository\\faces\\face3\\face3_gold.png"
+    },
+    "face4": {
+        "diamond": "D:\\Virtual_Jewellery_Tryon\\backend\\tryon_repository\\faces\\face4\\face4_diamond.png",
+        "bridal": "D:\\Virtual_Jewellery_Tryon\\backend\\tryon_repository\\faces\\face4\\face4_bridal.png"
+    },
+    "face5": {
+        "gold": "D:\\Virtual_Jewellery_Tryon\\backend\\tryon_repository\\faces\\face5\\face5_gold.mp4"
+    },
+    "hand1": {
+        "bracelet2": "D:\\Virtual_Jewellery_Tryon\\backend\\tryon_repository\\hand\\hand1\\hand1_bracelet2.png",
+        "bracelet3": "D:\\Virtual_Jewellery_Tryon\\backend\\tryon_repository\\hand\\hand1\\hand1_bracelet3.png",
+        "bracelet4": "D:\\Virtual_Jewellery_Tryon\\backend\\tryon_repository\\hand\\hand1\\hand1_bracelet4.png"
+    }
+}
